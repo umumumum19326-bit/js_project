@@ -1,6 +1,19 @@
-.creat_li{
+.creat_li {
     background-color: aquamarine;
     border: 1px solid aqua;
     padding: 10px;
     margin: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.style1 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lineThroug {
+    text-decoration: line-through;
 }
