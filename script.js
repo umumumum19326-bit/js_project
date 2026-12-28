@@ -4,9 +4,13 @@ let addListbtn = document.getElementById("addListBtn");
 let Total_tasks = document.getElementById("Total_tasks")
 let Completed_Tasks = document.getElementById("Completed_tasks")
 let Pending_Tasks = document.getElementById("pending_tasks")
+let Completed_tasks = document.getElementById("Completed_tasks")
+let pending_task = document.getElementById("pending_tasks")
+let progress_bar = document.getElementById("progress_bar")
 
 let tasks = JSON.parse(localStorage.getItem("TAsKS")) || []
 refreshRender();
+updateNumber()
 
 function refreshRender() {
     task_main.innerHTML = ""
@@ -15,6 +19,7 @@ function refreshRender() {
         renderList(task)
     });
 }
+
 function renderList(task) {
     let creat_li = document.createElement("li")
     creat_li.classList.add("creat_li")
@@ -42,6 +47,7 @@ function renderList(task) {
         saveToLocal()
 
         refreshRender()
+        updateNumber()
 
     })
 
@@ -62,6 +68,7 @@ function renderList(task) {
         })
         saveToLocal()
         refreshRender()
+        updateNumber()
 
     })
 
@@ -78,11 +85,24 @@ function createlist() {
 
     saveToLocal()
     renderList(task)
+    updateNumber()
     input1.value = ""
 }
 function saveToLocal() {
     let jsonTasks = JSON.stringify(tasks)
     localStorage.setItem("TAsKS", jsonTasks)
+
+}
+function updateNumber() {
+    let total_lenght = tasks.length
+    Total_tasks.textContent = total_lenght
+    let completed_lenght = document.querySelectorAll(".lineThroug").length
+    Completed_tasks.textContent = completed_lenght
+
+    pending_task.textContent = +total_lenght - +completed_lenght
+    let progress_width = +completed_lenght / +total_lenght * 100
+    document.querySelector("#progress_bar").style.width = `${Math.round(progress_width)}%`
+    document.querySelector("#progress_bar").textContent = `${Math.round(progress_width)}%`
 
 }
 addListbtn.addEventListener("click", createlist)
