@@ -101,6 +101,11 @@ function updateNumber() {
 
     pending_task.textContent = +total_lenght - +completed_lenght
     let progress_width = +completed_lenght / +total_lenght * 100
+    if (total_lenght == 0) {
+        document.querySelector("#progress_bar").style.width = `0%`
+        document.querySelector("#progress_bar").textContent = `0%`
+
+    }
     document.querySelector("#progress_bar").style.width = `${Math.round(progress_width)}%`
     document.querySelector("#progress_bar").textContent = `${Math.round(progress_width)}%`
 
